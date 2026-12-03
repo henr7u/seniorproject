@@ -64,16 +64,88 @@ requestAnimationFrame(updateObjects);
 
 var selected = -1;
 
-function checkClickObjects(e) {
+function checkClickObjects() {
 	for (let o = 0; o < objects.length; o++) {
-		let obj = objects[o];
 		let rect = rects[o];
 
 		if (rect.is) {
 			selected = selected == o ? -1 : o;
 			rect.selected = selected == o;
+			if (selected == o) loadContent(o);
+			else if (selected == -1) unloadContent(o);
 		}
+
 	}
 }
+
+var loadedcontent = [];
+function loadContent(idx) {
+	var content = rects[idx].content;
+	loadedcontent = content.children;
+	content.hidden = false;
+
+	for (let i = 0; i < loadedcontent.length; i++) {
+		const item = loadedcontent[i];
+		item.showtime = -i * .12 - .6;
+	}
+}
+
+function unloadContent() {
+	for (let i = 0; i < loadedcontent.length; i++) {
+		const item = loadedcontent[i];
+		item.showtime = .1 + (loadedcontent.length - i) * .08;
+	}
+}
+
+function nicefalloff(x, slope, end, time) {
+	let p = end * time / (slope * time - end);
+	let f = end * ((time + p) / time) * (x / (x + p));
+	if (x < 0) return 0;
+	if (x > time) return end;
+	return f;
+}
+
+function updateContentItem(item) {
+	const t = item.showtime;
+
+	item.hidden = t < 0;
+
+	const per = nicefalloff(t, 10, 1, .6);
+
+	const orig = item.origcontent;
+	item.textContent = orig.slice(0, per * orig.length + 1);
+}
+
+// presave and hide everything
+document.querySelectorAll('[class^="content_"]').forEach((el, i) => {
+	el.hidden = true;
+	el.origcontent = el.textContent;
+});
+
+// set colors
+document.querySelectorAll('[id^="content_"]').forEach((el, i) => { // get divs
+	for (const elem of el.children) {
+		const obj = objects.find(o => o.id == el.id.slice(8)); // find object with right id
+		elem.style.color = obj.color;
+	}
+});
+
+
+var lastT = null;
+function updateContents(now) {
+	const dt = lastT === null ? 0 : (now - lastT) / 1000;
+	lastT = now;
+
+	for (let i = 0; i < loadedcontent.length; i++) {
+		const item = loadedcontent[i];
+		item.showtime += selected == -1 ? -dt : dt;
+		updateContentItem(item);
+	}
+
+	requestAnimationFrame(updateContents);
+}
+
+requestAnimationFrame(updateContents);
+
 
 canvas.addEventListener('click', checkClickObjects)

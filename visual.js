@@ -1,20 +1,6 @@
 const rectexpansion = 50;
 const smoothing = .3;
 
-function sdBox(p, center, size) {
-	const d = [
-		Math.abs(p[0] - center[0]) - size[0] * 0.5,
-		Math.abs(p[1] - center[1]) - size[1] * 0.5
-	];
-
-	const dist = Math.hypot(
-		Math.max(d[0], 0),
-		Math.max(d[1], 0)
-	) + Math.min(Math.max(d[0], d[1]), 0);
-
-	return dist;
-}
-
 const rectcontainer = document.getElementById('rectcontainer');
 function generateRect(obj) {
 	const rect = document.createElement('div');
@@ -38,6 +24,20 @@ function generateRect(obj) {
 	rectcontainer.append(rect);
 
 	return [rect, desc];
+}
+
+function sdBox(p, center, size) {
+	const d = [
+		Math.abs(p[0] - center[0]) - size[0] * 0.5,
+		Math.abs(p[1] - center[1]) - size[1] * 0.5
+	];
+
+	const dist = Math.hypot(
+		Math.max(d[0], 0),
+		Math.max(d[1], 0)
+	) + Math.min(Math.max(d[0], d[1]), 0);
+
+	return dist;
 }
 
 function syncElement(canvas, element, x, y, width, height) {
@@ -64,7 +64,7 @@ function arbitrarysmoothstep(x, sx, sy, sc, ex, ey, ec) {
 }
 
 function sampleCorners(rect, t) {
-	if (!(rect.is || rect.selected)) {
+	if (!rect.is && !rect.selected) {
 		return mix(rect.corner, baselinecornerwidth, .13);
 	}
 
@@ -91,7 +91,7 @@ function sampleCorners(rect, t) {
 }
 
 function sampleLine(rect, t) {
-	if (!rect.is || rect.selected) {
+	if (!rect.is && !rect.selected) {
 		if (t < .1) return rect.line - t * 5;
 		if (rect.line < 1) return 0;
 		return mix(rect.line, 0, .07);
@@ -116,7 +116,7 @@ function updateDesc(rect, obj, t) {
 	let dur = full.length / 200 + .8;
 
 	let chars;
-	if (!rect.is || rect.selected) {
+	if (!rect.is && !rect.selected) {
 		chars = mix(rect.chars, 0, .2);
 		
 		if (t < .15) chars = rect.chars - t * 5; // start moving but not as quick
@@ -129,7 +129,7 @@ function updateDesc(rect, obj, t) {
 
 	const glitchsymbol = () => symbols[Math.floor(Math.random() * symbols.length)];
 	if (chars < full.length && t > wait && rect.is && !rect.selected) {
-		let glitchcount = Math.ceil((full.length - chars) / 100) + 1;
+		let glitchcount = Math.ceil((full.length - chars) / 200) + 1;
 		for (let g = 0; g < glitchcount; g++) text += glitchsymbol();
 	}
 
@@ -326,9 +326,29 @@ function calculateRect(object) {
 		case 1: {
 			const R = Math.abs(shape[0]);
 			const r = Math.abs(shape[1]);
+			const points = [];
 
-			// Enclosing cylinder approximation
-			return cylinderRect(R + r, r);
+			const segments = 16;
+			const sides = 8;
+
+			for (let i = 0; i < segments; i++) {
+				const u = i / segments * Math.PI * 2;
+				const cu = Math.cos(u);
+				const su = Math.sin(u);
+
+				for (let j = 0; j < sides; j++) {
+					const v = j / sides * Math.PI * 2;
+					const d = R + r * Math.cos(v);
+
+					points.push([
+						d * cu,
+						r * Math.sin(v),
+						d * su
+					]);
+				}
+			}
+
+			return fromMesh(points);
 		}
 
 		// Capped cylinder: shape = [radius, halfHeight]
@@ -395,33 +415,28 @@ function updateVisual(t) {
 		let hovert = mix(currect.t, hovered * 1, objects[i].tcoef);
 
 		let rt = time - currect.start;
-		let ht = time - currect.hoverstart;
 		let corner = sampleCorners(currect, rt);
 		currect.element.style.setProperty('--corner', corner + 'px');
 
-		let line = sampleLine(currect, ht);
+		let line = sampleLine(currect, rt);
 		currect.element.style.setProperty('--line', line + 'px');
 
-		let chars = updateDesc(currect, obj, ht);
+		let chars = updateDesc(currect, obj, rt);
 
 		let start = currect.start;
-		if ((hovered || currect.selected) != (currect.is || currect.selected))
+		if ((hovered != currect.is) && !currect.selected)
 			start = time;
-
-		let hoverstart = currect.hoverstart;
-		if (hovered != currect.is)
-			hoverstart = time;
 
 		rects[i] = {
 			element: currect.element,
 			desc: currect.desc,
+			content: currect.content,
 			pos: rect.center,
 			size: rect.size,
 			is: hovered,
 			selected: currect.selected,
 			t: hovert,
 			start: start,
-			hoverstart: hoverstart,
 			corner: corner,
 			line: line,
 			chars: chars
@@ -435,6 +450,8 @@ for (let i = 0; i < objects.length; i++) {
 	let element = generateRect(objects[i]);
 	rects[i].element = element[0];
 	rects[i].desc = element[1];
+
+	rects[i].content = document.getElementById(`content_${objects[i].id}`);
 }
 
 requestAnimationFrame(updateVisual);

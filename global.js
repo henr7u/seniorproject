@@ -3,11 +3,12 @@
 // global vars
 var objects = [
 	{ 
-		title: 'Henry Yu\'s Senior Project Porfolio',
+		title: 'About My Project',
+		id: 'main',
 		desc: 'Welcome to my project portfolio! Click here to learn about my senior project!',
 		object: 4,
 		origin: [-4, 0, 6], 
-		select: [-4, 0, 8],
+		select: [-5, 1, 7],
 		pos: [-4, 0, 6], 
 		rot: [0, 0, 0],
 		spin: [1.3, 1.2, .05, .85, -1.2, .5], // rate + offset
@@ -18,33 +19,51 @@ var objects = [
 		content: 'Over the 2026 summer, I worked with a few grad students from the University of Maryland\'s Perception and Robotics Group to make a large event camera dataset for their machine learning research. Learn more about event cameras in the "What is this?" section. I built a simulator for these cameras directly into rendering process of the Unity game engine, allowing for significantly better performance and quality compared to alternative simulators that use preprocessed videos as inputs. The simulator, aptly named "DVSim" from the real sensor\'s alternative name "Dynamic Vision Sensor", was made mostly for the specific project of the grad students, but was programmed in such a way that it can easily be extended to general event-vision data generation purposes. Being a digital program, my simulator can make lots of synthetic event data that would otherwise be costly to capture in the real world, all without human input past the initial scene setup process. '
 	},
 	{
-		title: 'Product',
+		title: 'My Product',
+		id: 'product',
 		desc: 'What did I make? Click to learn more!',
-		object: 0,
-		origin: [3, 1, 6],
-		select: [-4, 0, 8],
-		pos: [3, 1, 6],
+		object: 3,
+		origin: [2, 1.3, 6],
+		select: [4.5, 1, 7],
+		pos: [2, 1.3, 6],
 		rot: [0, 0, 0],
-		spin: [.9, 1.2, .05, .85, -1.2, .5], // rate + offset
-		idle: [.3, .2, .02, .1, -.2, .2], // rate + offset
-		shape: [.2, .5, .2],
+		spin: [-.9, 1.2, -.05, .85, -1.2, .5], // rate + offset
+		idle: [-.3, .2, -.02, .1, -.2, .2], // rate + offset
+		shape: [.7],
 		tcoef: .2,
 		color: '#ffff00',
 		content: 'something?'
 	},
 	{
-		title: 'What is this?',
+		title: 'About This Website',
+		id: 'website',
 		desc: 'Why does my website look like this? Click here to find out!',
 		object: 1,
-		origin: [0, 2, 10],
-		select: [-4, 0, 8],
-		pos: [0, 2, 10],
+		origin: [4, -1, 6],
+		select: [5, 1, 7],
+		pos: [4, -1, 6],
 		rot: [0, 0, 0],
-		spin: [.9, 1.2, .05, .85, -1.2, .5], // rate + offset
+		spin: [.3, -1.1, .1, .85, -1.2, .5], // rate + offset
 		idle: [.3, .2, .02, .1, -.2, .2], // rate + offset
-		shape: [1, .5, 1],
+		shape: [.7, .3, 1],
 		tcoef: .2,
 		color: '#00ff00',
+		content: 'something?'
+	},
+	{
+		title: 'My Why',
+		id: 'why',
+		desc: 'Why did I work on Dynamic Vision simulation in particular?',
+		object: 0,
+		origin: [-1, 1.5, 6],
+		select: [-5, 1, 7],
+		pos: [-1, 1.5, 6],
+		rot: [0, 0, 0],
+		spin: [-.3, -1.5, .05, -.2, 1.1, .8], // rate + offset
+		idle: [-.1, -.5, .02, .1, -.2, .2], // rate + offset
+		shape: [.5, .5, .5],
+		tcoef: .2,
+		color: '#00d9ff',
 		content: 'something?'
 	},
 ]
@@ -57,7 +76,7 @@ const offscreenoffset = [0, -10, 0];
 
 // temporary state storage for the on screen rectangles
 var rects = Array.from({ length: objects.length}, () => (
-	{ element: null, desc: null, pos: [0, 0], size: [0, 0],
+	{ element: null, desc: null, content: null, pos: [0, 0], size: [0, 0],
 		 is: false, selected: false, t: 0, start: -1, hoverstart: -1,
 		 corner: baselinecornerwidth, line: 0, chars: 0 }
 ));

@@ -10,7 +10,7 @@ uniform vec4 iMouse;
 uniform vec4 iMousePrev;
 uniform float u_downscale;
 uniform float u_focalLength;
-uniform float u_objectData[10 * 3]; // object type + pos + rot + size/shape * object count
+uniform float u_objectData[10 * 4]; // object type + pos + rot + size/shape * object count
 out vec4 fragColor;
 
 // obj 0 
