@@ -78,6 +78,8 @@ function checkClickObjects() {
 	}
 }
 
+const hintelem = document.getElementById('hint');
+
 var loadedcontent = [];
 function loadContent(idx) {
 	var content = rects[idx].content;
@@ -88,6 +90,8 @@ function loadContent(idx) {
 		const item = loadedcontent[i];
 		item.showtime = -i * .12 - .6;
 	}
+
+	hintelem.textContent = 'Click the object again to exit';
 }
 
 function unloadContent() {
@@ -95,6 +99,8 @@ function unloadContent() {
 		const item = loadedcontent[i];
 		item.showtime = .1 + (loadedcontent.length - i) * .08;
 	}
+
+	hintelem.textContent = 'Hover over some of the objects to learn about my project!';
 }
 
 function nicefalloff(x, slope, end, time) {

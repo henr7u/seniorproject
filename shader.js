@@ -410,6 +410,7 @@ async function main() {
 	requestAnimationFrame(render);
 
 	loaded = true;
+	document.dispatchEvent(new Event('shaderloaded'));
 }
 
 main().catch(console.error);
