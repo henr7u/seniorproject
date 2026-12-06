@@ -78,6 +78,8 @@ function checkClickObjects() {
 	}
 }
 
+document.addEventListener('click', checkClickObjects)
+
 const hintelem = document.getElementById('hint');
 
 var loadedcontent = [];
@@ -136,7 +138,6 @@ document.querySelectorAll('[id^="content_"]').forEach((el, i) => { // get divs
 	}
 });
 
-
 var lastT = null;
 function updateContents(now) {
 	const dt = lastT === null ? 0 : (now - lastT) / 1000;
@@ -150,8 +151,4 @@ function updateContents(now) {
 
 	requestAnimationFrame(updateContents);
 }
-
 requestAnimationFrame(updateContents);
-
-
-canvas.addEventListener('click', checkClickObjects)

@@ -136,11 +136,10 @@ canvas {
 
   transition: .2s ease-out;
 
-  pointer-events: all;
 }
 
-#hint:hover {
-  opacity: .1;
+#hint.hover {
+  opacity: .2;
 }
 
 .content {
@@ -178,4 +177,17 @@ canvas {
 
 .content_text {
   font-size: 20px;
+}
+
+.content_button {
+  font-size: 25px;
+  padding: 5px;
+  outline: 2px solid currentColor;
+
+  transform: scale(1);
+  transition: transform 200ms cubic-bezier(.26,1.49,.42,.95);
+}
+
+.content_button.hover {
+  transform: scale(1.1);
 }

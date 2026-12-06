@@ -11,8 +11,8 @@ uniform vec4 iMousePrev;
 uniform sampler2D iChannel0; // Previous Buffer A frame
 uniform sampler2D iChannel1; // source material
 uniform int u_downscale;
+uniform bool u_dvsenabled;
 
-// #define PREVIEW
 // #define WHITE
 
 out vec4 fragColor;
@@ -269,11 +269,10 @@ void mainImage( out vec4 fragColor, in vec2 fragCoord ) {
     
     vec4 cur = texture(iChannel0, fragCoord / iResolution.xy);
     
-    fragColor = state(col, cur, fragCoord, iFrame, iFrame == 0);
-    
-#ifdef PREVIEW
-    fragColor = col;
-#endif
+    if (u_dvsenabled)
+        fragColor = state(col, cur, fragCoord, iFrame, iFrame == 0);
+    else    
+        fragColor = col;
 
 #ifdef WHITE
     fragColor = vec4(1.);

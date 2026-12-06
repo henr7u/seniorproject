@@ -87,7 +87,8 @@ async function main() {
 			channel1: uniform('iChannel1'),
 			objectdata: uniform('u_objectData'),
 			focallength: uniform('u_focalLength'),
-			downscale: uniform('u_downscale')
+			downscale: uniform('u_downscale'),
+			dvsenabled: uniform('u_dvsenabled')
 		};
 	}
 
@@ -305,6 +306,7 @@ async function main() {
 		gl.uniform1fv(pass.objectdata, getObjectData());
 		gl.uniform1f(pass.focallength, FOCALLENGTH);
 		gl.uniform1i(pass.downscale, CANVASDOWNSCALE);
+		gl.uniform1i(pass.dvsenabled, dvsenabled);
 
 		// iChannel0
 		gl.activeTexture(gl.TEXTURE0);

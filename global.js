@@ -73,6 +73,7 @@ const FOCALLENGTH = 2;
 const CANVASDOWNSCALE = 4;
 var loaded = false;
 const offscreenoffset = [0, -10, 0];
+var dvsenabled = true;
 
 // temporary state storage for the on screen rectangles
 var rects = Array.from({ length: objects.length}, () => (

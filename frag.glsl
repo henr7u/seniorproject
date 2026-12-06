@@ -10,10 +10,10 @@ uniform float iFrameRate;
 uniform int iFrame;
 uniform vec4 iMouse;
 uniform sampler2D iChannel0; // Current Buffer A output
+uniform bool u_dvsenabled;
 
 out vec4 fragColor;
 
-// #define PREVIEW
 
 void mainImage( out vec4 fragColor, in vec2 fragCoord )
 {
@@ -21,11 +21,10 @@ void mainImage( out vec4 fragColor, in vec2 fragCoord )
     vec3 orig = texture(iChannel0, fragCoord/iResolution.xy).xyz;
     
     vec3 col = vec3(num,0,-num);
-	fragColor = vec4(col, 1.0);
-    
-#ifdef PREVIEW
-	fragColor = vec4(orig, 1);
-#endif
+    if (u_dvsenabled)
+        fragColor = vec4(col, 1.0);
+    else
+        fragColor = vec4(orig, 1);
 	// fragColor = vec4(orig + col, 1);
 
     // if (iMouse.z > 0. && length(iMouse.xy - fragCoord) < 100.)
