@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -34,7 +33,8 @@
   </div>
   <div id="content_website" class="content">
     <span class="content_text">If you aren't familiar with event cameras, learn about what they are with the "About My Project" object.</span>
-    <span class="content_text">Each pixel of an event camera "fires" when its brightness changes past some percentage of a continuously updated reference value. In the case of this website, that "brightness" is just a 3D scene.</span>
+    <span class="content_text">Internally, each event pixel stores a reference voltage, and if the "brightness" (technically event pixels measure logarithmic irradiance but for simplicity "brightness" will be used henceforth) at that pixel changes past some contrast threshold, then an event is "fired". While this website visualizes these events as a black, red, and blue video, 
+      Each pixel of an event camera "fires" when its brightness changes past some percentage of a continuously updated reference value. In the case of this website, that "brightness" is just a 3D scene.</span>
     <span class="content_button interactable" style="width: fit-content; align-self: center;" id="toggledvs">Click here to toggle the event camera!</span>
   </div>
   <script src="global.js"></script>
