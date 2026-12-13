@@ -68,18 +68,21 @@ var objects = [
 	},
 ]
 
-const baselinecornerwidth = 15;
+const baselineCornerWidth = 15;
 const FOCALLENGTH = 2;
 const CANVASDOWNSCALE = 4;
 var loaded = false;
-const offscreenoffset = [0, -10, 0];
+const offscreenOffset = [0, -10, 0];
 var dvsenabled = true;
+
+const overrideCanvasScale = true;
+const optimalCanvasRes = [1280 / 2, 720 / 2];
 
 // temporary state storage for the on screen rectangles
 var rects = Array.from({ length: objects.length}, () => (
 	{ element: null, desc: null, content: null, pos: [0, 0], size: [0, 0],
 		 is: false, selected: false, t: 0, start: -1, hoverstart: -1,
-		 corner: baselinecornerwidth, line: 0, chars: 0 }
+		 corner: baselineCornerWidth, line: 0, chars: 0 }
 ));
 
 const canvas = document.getElementById('canvas');

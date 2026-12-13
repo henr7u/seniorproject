@@ -32,6 +32,7 @@
     <span class="content_text">Event cameras, Dynamic Vision Sensors, Neuromorphic Sensors, etc. are all various names for a new type of camera sensor based on the behaviour of the human retina. They respond to changes in brightness at a specific spot in an image, and, instead of constantly outputting a brightness value like traditional sensors do, fire "event" packets whenever this brightness changes past some threshold.</span>
   </div>
   <div id="content_website" class="content">
+    <span class="content_text">This website is a simulation of my work with the event camera. The black, red, and blue pixels make up the simulated event sensor, while the colored boxes are bounding boxes that show the extends of objects in a scene.</span>
     <span class="content_text">If you aren't familiar with event cameras, learn about what they are with the "About My Project" object.</span>
     <span class="content_text">Internally, each event pixel stores a reference voltage, and if the "brightness" (technically event pixels measure logarithmic irradiance but for simplicity "brightness" will be used henceforth) at that pixel changes past some contrast threshold, then an event is "fired". While this website visualizes these events as a black, red, and blue video, 
       Each pixel of an event camera "fires" when its brightness changes past some percentage of a continuously updated reference value. In the case of this website, that "brightness" is just a 3D scene.</span>

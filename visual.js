@@ -65,7 +65,7 @@ function arbitrarysmoothstep(x, sx, sy, sc, ex, ey, ec) {
 
 function sampleCorners(rect, t) {
 	if (!rect.is && !rect.selected) {
-		return mix(rect.corner, baselinecornerwidth, .13);
+		return mix(rect.corner, baselineCornerWidth, .13);
 	}
 
 	// anim config
@@ -82,12 +82,12 @@ function sampleCorners(rect, t) {
 		if ((t > blinkstartT && t < blinkstartT + blinkdur) ||
 			(t > blinkstartT + blinkpause && t < blinkstartT + blinkdur + blinkpause))
 			return 0;
-		return baselinecornerwidth;
+		return baselineCornerWidth;
 	}
 
 	let full = Math.max(rect.size[0], rect.size[1]) / 2 * CANVASDOWNSCALE;
 
-	return mix(baselinecornerwidth, full, arbitrarysmoothstep(t, stepstart, 0, cin, stepstart + stepdur, 1, cout));
+	return mix(baselineCornerWidth, full, arbitrarysmoothstep(t, stepstart, 0, cin, stepstart + stepdur, 1, cout));
 }
 
 function sampleLine(rect, t) {

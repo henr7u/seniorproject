@@ -14,9 +14,9 @@ function updateObjects(timestamp) {
 		if (selected == -1) target = origin;
 		else if (selected == i) target = objects[i].select;
 		else target = [
-			origin[0] + offscreenoffset[0],
-			origin[1] + offscreenoffset[1],
-			origin[2] + offscreenoffset[2],
+			origin[0] + offscreenOffset[0],
+			origin[1] + offscreenOffset[1],
+			origin[2] + offscreenOffset[2],
 		];
 			
 		const posSmooth = .04;

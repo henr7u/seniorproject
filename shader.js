@@ -249,11 +249,22 @@ async function main() {
 	let frame = 0;
 
 	function resize() {
-		const dpr = Math.min(window.devicePixelRatio || 1, 2);
-		const maxSize = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), gl.getParameter(gl.MAX_RENDERBUFFER_SIZE));
-		const width = Math.max(1, Math.min(Math.round(canvas.clientWidth * dpr / CANVASDOWNSCALE), maxSize));
-		const height = Math.max(1, Math.min(Math.round(canvas.clientHeight * dpr / CANVASDOWNSCALE), maxSize));
-
+		var width, height;
+		if (!overrideCanvasScale) {
+			const dpr = Math.min(window.devicePixelRatio || 1, 2);
+			const maxSize = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), gl.getParameter(gl.MAX_RENDERBUFFER_SIZE));
+			width = Math.max(1, Math.min(Math.round(canvas.clientWidth * dpr / CANVASDOWNSCALE), maxSize));
+			height = Math.max(1, Math.min(Math.round(canvas.clientHeight * dpr / CANVASDOWNSCALE), maxSize));
+		} else {
+			const aspect = canvas.clientWidth / canvas.clientHeight;
+			if (aspect > 1) { // use optimal width
+				width = Math.round(optimalCanvasRes[0]);
+				height = Math.round(optimalCanvasRes[0] / aspect);
+			} else { // use optimal height
+				width = Math.round(optimalCanvasRes[1] * aspect);
+				height = Math.round(optimalCanvasRes[1]);
+			}
+		}
 		if (canvas.width === width && canvas.height === height && baseTarget !== null && bufferTargets.length === 2) return;
 
 		canvas.width = width;
